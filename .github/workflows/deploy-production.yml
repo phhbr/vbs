@@ -54,7 +54,8 @@ jobs:
           # $release/$RELEASE_PATH are built on the runner and meant to
           # expand client-side before reaching ssh, hence the disables below.
           mkdir -p ~/.ssh
-          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          ssh-keyscan -p "$VPS_SSH_PORT" -H "$VPS_HOST" >> ~/.ssh/known_hosts
+          printf 'Host %s\n Port %s \n' "$VPS_HOST" "$VPS_SSH_PORT" >> ~/.ssh/config
           release="$RELEASE_PATH/releases/${{ github.sha }}"
           # shellcheck disable=SC2029
           ssh "$VPS_USER@$VPS_HOST" "mkdir -p '$release'"
@@ -67,6 +68,7 @@ jobs:
           "
         env:
           VPS_HOST: ${{ vars.VPS_HOST }}
+          VPS_SSH_PORT: ${{ vars.VPS_SSH_PORT }}
           VPS_USER: ${{ vars.VPS_USER }}
           RELEASE_PATH: ${{ vars.RELEASE_PATH }}
 
