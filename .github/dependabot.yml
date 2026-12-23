@@ -1,0 +1,28 @@
+# Weekly, grouped updates. The cooldown keeps freshly published releases out of
+# PRs for a few days, so a compromised or broken release can be pulled first.
+version: 2
+updates:
+  - package-ecosystem: npm # also covers pnpm-lock.yaml and every workspace package
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 5
+    ignore:
+      # typescript-eslint supports TypeScript <6.1 only, and TypeScript 7 (the
+      # native compiler) doesn't ship the programmatic API it needs yet.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    groups:
+      dependencies:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 5
+    groups:
+      actions:
+        patterns: ['*']
